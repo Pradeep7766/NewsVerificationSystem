@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Check News • FakeNews Detector</title>
+  <link rel="stylesheet" href="static/css/checknews.css">
+</head>
+
+<body>
+
+  <div class="scroll-container">
+    <!-- Navbar -->
+    <nav class="navbar">
+      <div class="navbar-content">
+        <div class="logo">NewsVerification<span>System</span></div>
+        <ul class="nav-links">
+          <li><a href="/">Home</a></li>
+          <li><a href="/#feature_section">Features</a></li>
+          <li><a href="#how-it-works">How It Works</a></li>
+          <li><a href="/about">About</a></li>
+        </ul>
+        <a href="/checknews" class="btn">Try Now</a>
+      </div>
+    </nav>
+
+    <!-- Main Content Card -->
+    <section class="container-card">
+      <h1>Fake News Detection</h1>
+
+      <!-- Text Input Section -->
+      <div class="input-section">
+        <div class="input-tab-content">
+          <h2 style="text-align: center; margin-bottom: 15px; color: white;">Text Input</h2>
+          <label class="input-label">Paste the news claim you want to verify:</label>
+          <textarea id="textInput" rows="4" placeholder="Enter the news claim or article text here..."></textarea>
+        </div>
+
+        <button id="checkNewsBtn" onclick="checkNews()" class="verify-btn">🔍 Verify News</button>
+
+        <!-- Image Input Section -->
+        <div style="margin-top: 40px; padding-top: 30px; border-top: 2px solid rgba(255,255,255,0.1);">
+          <h2 style="text-align: center; margin-bottom: 15px; color: white;">Or</h2>
+          <h2 style="text-align: center; margin-bottom: 15px; color: white;">Text from Image</h2>
+          <label class="input-label">Upload an image to extract text and verify:</label>
+          <div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap;">
+            <input type="file" id="fileInput" accept="image/*,audio/*" onchange="previewFile()"
+              style="flex: 2; min-width: 200px;">
+            <button onclick="extractAndVerify()" class="verify-btn" style="flex: 1; min-width: 150px; margin: 0;">📸
+              Extract & Verify</button>
+          </div>
+
+          <!-- Image Preview Container -->
+          <div id="image-preview" class="image-preview-container" style="display: none;">
+            <div class="image-preview-header">Image Preview:</div>
+            <img id="preview-img" alt="Selected image preview">
+            <div class="image-preview-note">
+              Click "Extract & Verify" to process this image
+            </div>
+          </div>
+
+          <p style="font-size: 12px; color: #999; margin-top: 8px;">Supported: PNG, JPG, JPEG, GIF, BMP, TIFF (Max 10MB)
+          </p>
+        </div>
+      </div>
+
+      <div id="loadingSpinner" class="spinner"></div>
+      <div id="resultSection" style="display:none;">
+        <div id="resultBox">Result will appear here...</div>
+      </div>
+    </section>
+
+    <!-- How It Works Section - Updated to match index page with 6 steps -->
+    <section class="how-it-works" id="how-it-works">
+      <h1 style="color: #ff3c8e;">How It Works</h1>
+      <p class="description">Six-Step Verification Process</p>
+
+      <div class="how-container">
+        <!-- Left Steps -->
+        <div class="steps left">
+          <div class="step-box">
+            <div class="step-number">1</div>
+            <h3>Submit Your Claim</h3>
+            <p>Enter a news claim as text or upload an image containing text. The system processes your input through
+              OCR if needed and prepares it for multi-platform searching.</p>
+          </div>
+          <div class="step-box">
+            <div class="step-number">2</div>
+            <h3>Multi-Platform Search</h3>
+            <p>The system simultaneously runs queries
+              to gather comprehensive source data within &lt;1 minutes.</p>
+          </div>
+          <div class="step-box">
+            <div class="step-number">3</div>
+            <h3>Content Matching</h3>
+            <p>Advanced similarity algorithms compare your claim against retrieved articles, calculating match
+              percentages across titles, descriptions, and content with duplicate detection.</p>
+          </div>
+        </div>
+
+        <!-- Video Center -->
+        <div class="video-box">
+          <div class="video-circle">
+            <video autoplay muted loop playsinline>
+              <source src="static/images/video1.webm" type="video/webm">
+              Your browser does not support the video tag.
+            </video>
+          </div>
+        </div>
+
+        <!-- Right Steps -->
+        <div class="steps right">
+          <div class="step-box">
+            <div class="step-number">4</div>
+            <h3>Credibility Assessment</h3>
+            <p>Sources are evaluated and categorized as Trusted, Moderate, or Untrustworthy based on established
+              reputation metrics, editorial standards, and verification history.</p>
+          </div>
+          <div class="step-box">
+            <div class="step-number">5</div>
+            <h3>Verdict Generation</h3>
+            <p>The system generates REAL, FAKE, or UNVERIFIED verdicts with confidence scores (0-100%) based on matching
+              article quantity, source credibility, and similarity thresholds.</p>
+          </div>
+          <div class="step-box">
+            <div class="step-number">6</div>
+            <h3>Evidence Presentation</h3>
+            <p>Results are displayed with supporting evidence, source attribution, similarity percentages, and
+              downloadable reports in text format.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="footer-container">
+        <div class="footer-column footer-about">
+          <h3>NewsVerificationSystem</h3>
+          <p>Protect yourself and your community from misinformation with our AI-powered tool.</p>
+        </div>
+
+        <div class="footer-column footer-links">
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="/">Home</a></li>
+            <li><a href="/checknews">Check News</a></li>
+            <li><a href="/about">About</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-column footer-social">
+          <h4>Follow Us</h4>
+          <div class="social-icons">
+            <a href="#" target="_blank"><img src="static/images/facebook.png" alt="Facebook"></a>
+            <a href="#" target="_blank"><img src="static/images/twitter.png" alt="Twitter"></a>
+            <a href="#" target="_blank"><img src="static/images/instagram.png" alt="Instagram"></a>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2025 Fake News Detector. All rights reserved.</p>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Scroll to Top Button -->
+  <button id="scrollToTopBtn" title="Go to top">↑</button>
+
+  <script src="static/js/app.js"></script>
+
+  <script>
+    // Show/hide scroll to top button
+    const scrollToTopBtn = document.getElementById('scrollToTopBtn');
+
+    window.addEventListener('scroll', function () {
+      if (window.pageYOffset > 300) {
+        scrollToTopBtn.classList.add('show');
+      } else {
+        scrollToTopBtn.classList.remove('show');
+      }
+    });
+
+    // Smooth scroll to top when button is clicked
+    scrollToTopBtn.addEventListener('click', function () {
+      window.scrollTo({
+        top: 0,
+        behavior: 'smooth'
+      });
+    });
+
+    // Smooth scroll for anchor links
+    document.querySelectorAll('.nav-links a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+    });
+  </script>
+
+</body>
+
+</html>

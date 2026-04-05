@@ -1,0 +1,117 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+ENV/
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+pip-wheel-metadata/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+*.code-workspace
+
+# Logs
+*.log
+logs/
+
+# Testing & Debug
+.pytest_cache/
+.coverage
+htmlcov/
+test_*.py
+debug_*.py
+*_test.py
+QUICK_TEST_REFERENCE.py
+START_TESTING.py
+VISUAL_FLOWCHART.py
+SIMPLE_EXAMPLES.py
+simple_flask_test.py
+verify_setup.py
+inspect_articles.py
+final_test.py
+
+# Environment variables
+.env
+.env.local
+
+# API Keys (IMPORTANT: Keep credentials private)
+config/api_keys.py
+
+# Documentation (internal/developer only)
+CODE_UPDATE_SUMMARY.md
+CURRENT_NEWS_TESTING.md
+FIXES_APPLIED.md
+IMPLEMENTATION_COMPLETE.md
+LATEST_NEWS_FOR_TESTING.md
+MATCHING_LOGIC.md
+OCR_FEATURE_GUIDE.md
+OCR_IMPLEMENTATION_SUMMARY.md
+PROBLEM_SOLVED.md
+PROJECT_INDEX.md
+QUICK_START.md
+RECENT_UPDATES.md
+SETUP_GUIDE.md
+TESTING_GUIDE.md
+THRESHOLD_OPTIMIZATION.md
+TODO.md
+TROUBLESHOOTING.md
+TESSERACT_INSTALLATION.md
+
+# Uploaded files
+static/uploads/*
+
+# Reports
+verification_report_*.txt
+verification_report_*.html
+verification_report_*.json
+
+# OS
+Thumbs.db
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Flask
+instance/
+.webassets-cache
+
+# Database
+*.db
+*.sqlite
+*.sqlite3
+
+# Cache
+.cache/
+.mypy_cache/
+.dmypy.json
+dmypy.json
+
+# Misc
+*.bak
+*.swp
+.todo

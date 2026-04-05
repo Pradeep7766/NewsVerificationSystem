@@ -5,5 +5,10 @@ requests==2.31.0
 beautifulsoup4==4.12.2
 python-dotenv==1.0.0
 pytesseract==0.3.10
+<<<<<<< HEAD
 Pillow==9.5.0
 gunicorn==21.2.0
+=======
+Pillow==10.2.0
+gunicorn==21.2.0
+>>>>>>> 33dc47876ee7ebd7a63e6ebc239c51f9b7d137fd

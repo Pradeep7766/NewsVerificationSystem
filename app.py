@@ -272,7 +272,7 @@ def download_report():
         # Generate text report
         report_lines = [
             "=" * 80,
-            "FAKE NEWS DETECTION REPORT",
+            "NEWS VERIFICATION REPORT",
             "=" * 80,
             f"\nGenerated: {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}",
             "\n" + "-" * 80,

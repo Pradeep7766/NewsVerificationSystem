@@ -1,4 +1,4 @@
-# Copilot Instructions for Fake News Detector
+# Copilot Instructions for NewsVerificationSystem
 
 ## 🎯 Project Overview
 

@@ -60,19 +60,33 @@ window.addEventListener("scroll", () => {
     navbar.querySelector(".navbar-content").style.transform = `scale(${scale})`;
 });
 
-// Smooth scroll for internal links
-document.querySelectorAll('.nav-links a').forEach(anchor => {
-  anchor.addEventListener('click', function(e) {
-    const targetHref = this.getAttribute('href');
+// Smooth scroll for internal links - Enhanced version
+document.addEventListener('DOMContentLoaded', function() {
+  document.querySelectorAll('.nav-links a').forEach(anchor => {
+    anchor.addEventListener('click', function(e) {
+      const targetHref = this.getAttribute('href');
 
-    if(targetHref === "#") {
-      e.preventDefault();
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    } else if(targetHref.startsWith("#")) {
-      e.preventDefault();
-      const target = document.querySelector(targetHref);
-      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
+      // Handle Home link - scroll to absolute top
+      if(targetHref === "#" || targetHref === "#home") {
+        e.preventDefault();
+        window.scrollTo({
+          top: 0,
+          left: 0,
+          behavior: 'smooth'
+        });
+      }
+      // Handle other anchor links
+      else if(targetHref.startsWith("#")) {
+        e.preventDefault();
+        const target = document.querySelector(targetHref);
+        if(target) {
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        } else {
+          // Fallback: scroll to top if target not found
+          window.scrollTo({ top: 0, left: 0, behavior: 'smooth' });
+        }
+      }
+    });
   });
 });
 

@@ -5,6 +5,7 @@ A comprehensive system that automatically verifies news stories by searching mul
 ## 🎯 Features
 
 ### Core Functionality
+
 - **Multi-Platform Search**: Simultaneously searches 5 major news platforms
   - NewsData.io
   - MediaStack
@@ -32,78 +33,50 @@ A comprehensive system that automatically verifies news stories by searching mul
   - Plain text report
   - JSON API responses
 
-## 🚀 Quick Start
+- **OCR Support**: Extract text from images
+  - Upload image containing news headline or article
+  - Automatic text extraction using Tesseract OCR
+  - Verification of extracted text
 
-### Installation
-
-1. **Clone or download the project**:
-```bash
-cd "d:\Ai Trading\Fake News Detector"
-```
-
-2. **Create a virtual environment** (recommended):
-```bash
-python -m venv venv
-source venv/Scripts/activate  # On Windows: venv\Scripts\activate
-```
-
-3. **Install dependencies**:
-```bash
-pip install -r requirements.txt
-```
-
-### Running the Application
-
-#### Option 1: Web Interface (Recommended)
-```bash
-python app.py
-```
-Then open your browser to: `http://localhost:5000`
-
-#### Option 2: Command Line Usage
-```python
-from src.news_verification_system import verify_news
-
-# Verify text claim
-result = verify_news("Government announces free money for everyone", "text")
-print(result)
-
-# Verify URL
-result = verify_news("https://example.com/news-article", "url")
-print(result)
 ```
 
 ## 📋 Workflow Steps
 
 ### Step 1: Process User Input
+
 - Accepts text claims or article URLs
 - Extracts main claim
 - Removes emotional language
 - Identifies key entities and keywords
 
 ### Step 2: Multi-Platform Search
+
 - Queries all 5 platforms simultaneously (3-5 minutes)
 - Searches using extracted keywords
 - Returns relevant articles with metadata
 
 ### Step 3: Content Matching
+
 - Compares user claim with each article
 - Calculates similarity percentage
 - Removes duplicate articles
 - Groups similar content
 
 ### Step 4: Source Credibility Assessment
+
 - Evaluates source reputation
 - Categorizes sources (trusted/moderate/untrustworthy)
 - Verifies editorial standards
 
 ### Step 5: Verdict Decision
+
 - Applies decision rules
 - Calculates confidence score
 - Generates explanation
 - Prepares supporting evidence
 
 ### Step 6: Results Presentation
+
 - Displays verdict with visual indicators
 - Shows primary and additional sources
 - Provides analysis explanation
@@ -112,9 +85,11 @@ print(result)
 ## 🔌 API Endpoints
 
 ### POST /verify
+
 Verify a news claim or URL
 
 **Request**:
+
 ```json
 {
   "input": "News claim or URL",
@@ -123,6 +98,7 @@ Verify a news claim or URL
 ```
 
 **Response**:
+
 ```json
 {
   "claim": "Cleaned claim",
@@ -137,15 +113,19 @@ Verify a news claim or URL
 ```
 
 ### POST /report/<format>
+
 Generate report in specified format (html, text, json)
 
 ### GET /recent
+
 Get recently verified claims
 
 ### GET /stats
+
 Get verification statistics
 
 ### GET /health
+
 Health check endpoint
 
 ## 🔐 API Keys Configuration
@@ -161,39 +141,12 @@ API_KEYS = {
     'serapi': 'your_key'
 }
 ```
-
-**Current Keys** (provided):
-- NewsDataIO: `pub_b551cf125ddf4eefa26b80c1efa9b16c`
-- MediaStack: `72175e598e7bbcb04e50702c85ee5874`
-- GNews: `eadbd42780e6c64fd33364558cf4155f`
-- NewsAPI: `7e7a5f898ebf469cb315119d50a5f4fd`
-- SERAPI: `88fe4678b8cf08a417483398e75c783d0025c0172b0dab6b97847b8edfb44ae1`
-
-## 📁 Project Structure
-
-```
-Fake News Detector/
-├── app.py                          # Flask web application
-├── requirements.txt                # Python dependencies
-├── README.md                       # This file
-├── config/
-│   └── api_keys.py                # API keys and platform configs
-├── src/
-│   ├── input_processor.py          # Step 1: Process user input
-│   ├── multi_platform_search.py    # Step 2: Multi-platform search
-│   ├── content_matcher.py          # Step 3: Content matching
-│   ├── source_credibility.py       # Step 4: Source credibility
-│   ├── verdict_engine.py           # Step 5: Verdict decision
-│   ├── results_presenter.py        # Step 6: Results presentation
-│   └── news_verification_system.py # Main orchestrator
-├── templates/
-│   └── index.html                  # Web UI
-└── static/                         # CSS/JS assets
 ```
 
 ## 🎨 User Interface
 
 The web interface provides:
+
 - **Clean, modern design** with gradient backgrounds
 - **Tab-based input** for text claims and URLs
 - **Real-time verification** with loading indicator
@@ -205,6 +158,7 @@ The web interface provides:
 ## ⚙️ Technical Details
 
 ### Technologies Used
+
 - **Backend**: Flask, aiohttp, asyncio
 - **Frontend**: HTML5, CSS3, vanilla JavaScript
 - **Text Processing**: difflib, regex
@@ -212,12 +166,14 @@ The web interface provides:
 - **Async Operations**: asyncio, aiohttp
 
 ### Performance
+
 - Parallel searches across 5 platforms
 - Similarity scoring using SequenceMatcher
 - Efficient duplicate detection
 - Optimized source credibility lookup
 
 ### Security
+
 - CORS enabled for cross-origin requests
 - Input validation and sanitization
 - Safe error handling
@@ -226,12 +182,33 @@ The web interface provides:
 ## 🧪 Example Usage
 
 ### Web Interface
+
 1. Open `http://localhost:5000`
-2. Paste a news claim or URL
+2. Choose input method:
+   - **Text**: Paste a news claim directly
+   - **URL**: Provide a news article link
+   - **Image**: Upload an image with news (OCR extraction)
 3. Click "Verify News"
-4. Review the results and download report
+4. Review results and download report if needed
+
+### Command Line
+
+```bash
+# Verify text claim
+python cli.py -t "SpaceX launches new satellite"
+
+# Verify URL
+python cli.py -u "https://example.com/article"
+
+# Save as HTML report
+python cli.py -t "Your claim" --save --format html
+
+# Save as JSON
+python cli.py -t "Your claim" --save --format json
+```
 
 ### Python Script
+
 ```python
 from src.news_verification_system import NewsVerificationSystem
 import asyncio
@@ -240,31 +217,31 @@ system = NewsVerificationSystem()
 
 # Verify a claim
 result = asyncio.run(system.verify_claim(
-    "Government announces free money for everyone",
+    "Breaking: Major discovery in science",
     "text"
 ))
 
 print(f"Verdict: {result['verdict']}")
-print(f"Confidence: {result['confidence_level']}")
-print(f"Evidence: {result['supporting_evidence']}")
-
-# Generate report
-html_report = system.generate_report(result, 'html')
+print(f"Confidence: {result['confidence_score']}")
+print(f"Explanation: {result['explanation']}")
 ```
 
 ## 📊 Verdict Logic
 
 ### REAL ✅
+
 - At least one trusted source publishes matching content (80%+ similarity)
 - Multiple moderate sources confirm the claim
 - Information from reliable journalism
 
 ### FAKE ❌
+
 - No trusted sources publish matching content
 - Only untrustworthy sources mention the claim
 - Contradictions from reliable sources
 
 ### UNVERIFIED ⚠️
+
 - Limited evidence available
 - Conflicting information
 - Insufficient source coverage
@@ -289,17 +266,20 @@ html_report = system.generate_report(result, 'html')
 ## 🐛 Troubleshooting
 
 ### API Errors
+
 - Check internet connection
 - Verify API keys are correct
 - Check API rate limits
 - Review API documentation for each service
 
 ### Verification Timeouts
+
 - Increase timeout values in `config/api_keys.py`
 - Check network connectivity
 - Verify API keys are active
 
 ### No Results Found
+
 - Try different keywords
 - Check if news is very recent or very old
 - Verify claim is factual and not opinion
@@ -308,13 +288,45 @@ html_report = system.generate_report(result, 'html')
 
 This project is provided as-is for educational and verification purposes.
 
+## .gitignore Files
+
+The project includes a comprehensive `.gitignore` that excludes:
+
+- `__pycache__/` - Python cache files
+- `*.pyc`, `*.pyo` - Compiled Python files
+- `config/api_keys.py` - Sensitive API keys
+- `.env` files - Environment variables
+- `debug_*.py`, `test_*.py` - Debug and test files
+- `static/uploads/` - Temporary OCR uploads
+- `.vscode/`, `.idea/` - IDE configuration
+
+**Note**: These files cannot be added to the GitHub repository. Always keep API keys private.
+
 ## 📞 Support
 
 For issues or questions:
+
 1. Check the troubleshooting section
 2. Review API documentation
 3. Check internet connectivity
 4. Verify all dependencies are installed
+
+## 🌐 GitHub Repository
+
+This project is hosted on GitHub. To clone and setup locally:
+
+```bash
+git clone https://github.com/YOUR_USERNAME/FakeNewsVerification.git
+cd FakeNewsVerification
+python -m venv venv
+venv\Scripts\activate  # On Windows
+pip install -r requirements.txt
+python app.py
+```
+
+### Contributing
+
+Feel free to fork, submit issues, and create pull requests for improvements.
 
 ## 🎓 Learning Resources
 
@@ -326,5 +338,7 @@ For issues or questions:
 ---
 
 **Created**: February 2, 2026
-**Version**: 1.0
+**Last Updated**: April 5, 2026
+**Version**: 2.0
 **Status**: Production Ready
+**Project Type**: Academic/Educational News Verification System

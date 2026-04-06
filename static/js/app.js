@@ -354,7 +354,7 @@ async function displayRecentVerifications() {
             <p style="color: #ccc; margin: 0; font-size: 14px; line-height: 1.5;">${verification.claim.substring(0, 80)}${verification.claim.length > 80 ? '...' : ''}</p>
           </div>
           <div style="padding: 5px 15px; border-radius: 15px; font-weight: bold; font-size: 12px; background: ${verification.verdict === 'REAL' ? '#00b894' : verification.verdict === 'FAKE' ? '#ff4c60' : '#ffa500'}; color: white; white-space: nowrap;">
-            ${verification.verdict}
+            ${verification.verdict === 'REAL' ? '✅ Verified' : verification.verdict === 'FAKE' ? '❌ Not Verified' : '⚠️ Mixed'}
           </div>
         </div>
       `).join('');
@@ -371,7 +371,7 @@ async function displayRecentVerifications() {
             <p style="color: #333; margin: 0; font-size: 14px; line-height: 1.5; font-weight: 500;">${verification.claim.substring(0, 100)}${verification.claim.length > 100 ? '...' : ''}</p>
           </div>
           <div style="padding: 6px 18px; border-radius: 20px; font-weight: bold; font-size: 12px; background: ${verification.verdict === 'REAL' ? '#4CAF50' : verification.verdict === 'FAKE' ? '#f44236' : '#FF9800'}; color: white; white-space: nowrap;">
-            ${verification.verdict}
+            ${verification.verdict === 'REAL' ? '✅ Verified' : verification.verdict === 'FAKE' ? '❌ Not Verified' : '⚠️ Mixed'}
           </div>
         </div>
       `).join('');
@@ -436,6 +436,18 @@ function downloadCurrentReport() {
   }
 }
 
+// Convert verdict status to readable badge text
+function getVerdictBadgeText(status) {
+  if (status === 'REAL') {
+    return '✅ News Verified by Trusted Sources its Real';
+  } else if (status === 'FAKE') {
+    return '❌ News not Verified and found its Fake';
+  } else if (status === 'UNVERIFIED') {
+    return '⚠️ Mixed Information from Sources';
+  }
+  return status;
+}
+
 // Display results in the image format
 function displayResults(data, originalText) {
   const box = document.getElementById("resultBox");
@@ -468,7 +480,7 @@ function displayResults(data, originalText) {
     <div style="text-align: left;">
       <!-- Status Badge -->
       <div style="display: inline-block; background: ${status === 'REAL' ? '#00b894' : '#ff4c60'}; color: white; padding: 8px 25px; border-radius: 25px; font-weight: bold; margin-bottom: 20px; font-size: 1.1rem;">
-        ${status}
+        ${getVerdictBadgeText(status)}
       </div>
       
       <!-- Description -->

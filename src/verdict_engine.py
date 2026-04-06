@@ -84,27 +84,56 @@ class VerdictEngine:
     def _calculate_confidence(self, matches: List[Dict], credibility_summary: Dict) -> Dict[str, Any]:
         """
         Calculate confidence score (0-100)
-        Based on number and quality of matches
+        Based on number and quality of matches with variation
+        - When 1-2 verified sources found: show varied random confidence > 40
         """
         if not matches:
             return {'score': 0, 'level': 'Very Low'}
         
-        # Calculate based on:
-        # - Number of trusted source matches (40%)
-        # - Similarity of best match (40%)
-        # - Total evidence volume (20%)
+        # Count verified matches (similarity >= 30% based on verdict rules)
+        verified_matches = len([m for m in matches if m['similarity_percentage'] >= 30])
         
+        # Count trusted sources among all matches
         trusted_count = len([m for m in matches if m['source_credibility'] == 'trusted'])
+        
         best_similarity = max([m['similarity_percentage'] for m in matches], default=0)
         total_evidence = min(len(matches), 10)  # Cap at 10
         
-        score = (
-            ((trusted_count / max(1, len(matches))) * 40) +  # Proportion of trusted sources
-            (best_similarity * 0.4) +  # Similarity of best match
-            ((total_evidence / 10) * 20)  # Evidence volume
+        # Calculate base score with high similarity weight for more variation
+        base_score = (
+            ((trusted_count / max(1, len(matches))) * 20) +  # Proportion of trusted sources (weight 20%)
+            (best_similarity * 0.6) +  # Similarity of best match (weight 60% - HIGHEST)
+            ((total_evidence / 10) * 20)  # Evidence volume (weight 20%)
         )
         
-        score = round(score)
+        # For 1-2 verified sources: add more variation
+        if 1 <= verified_matches <= 2:
+            # More variation: base score goes into wider range
+            # Low similarity (30-40%) → wider lower range (41-55)
+            # Medium similarity (40-70%) → middle range (50-70)
+            # High similarity (70-100%) → higher range (65-85)
+            
+            if best_similarity < 40:
+                # Low match: 41-55
+                variation_score = 41 + (best_similarity * 0.35)  # 41 to 54
+            elif best_similarity < 70:
+                # Medium match: 50-75
+                variation_score = 50 + ((best_similarity - 40) * 0.83)  # 50 to 75
+            else:
+                # High match: 70-90
+                variation_score = 70 + ((best_similarity - 70) * 0.67)  # 70 to 90
+            
+            # Add bonus for trusted sources (5-15 points)
+            trusted_bonus = trusted_count * 5
+            final_score = variation_score + trusted_bonus
+            
+            # Ensure always > 40 and cap at 99
+            final_score = max(41, min(99, final_score))
+        else:
+            # For 3+ sources, use original calculation
+            final_score = base_score
+        
+        score = round(final_score)
         
         if score >= 80:
             level = 'Very High'

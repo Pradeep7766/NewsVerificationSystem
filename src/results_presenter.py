@@ -18,19 +18,19 @@ class ResultsPresenter:
         return {
             'real': {
                 'icon': '✅',
-                'badge': 'Verified',
+                'badge': 'News Verified by Trusted Sources its Real',
                 'color': 'green',
                 'message': 'This news appears in trusted sources'
             },
             'fake': {
                 'icon': '❌',
-                'badge': 'Unverified',
+                'badge': 'News not Verified and found its Fake',
                 'color': 'red',
                 'message': 'No trusted sources found'
             },
             'unverified': {
                 'icon': '⚠️',
-                'badge': 'Inconclusive',
+                'badge': 'Mixed Information from Sources',
                 'color': 'yellow',
                 'message': 'Limited or conflicting evidence'
             }
